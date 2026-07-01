@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPK Beasiswa — PROMETHEE + KMKK</title>
+<style>
+  :root{
+    --navy:#0f2540; --navy2:#173a63; --gold:#d4a418; --gold2:#f2c94c;
+    --bg:#f4f6fa; --card:#ffffff; --text:#1c2733; --muted:#6b7787; --line:#e3e8ef;
+    --ok:#1f8a4c; --warn:#c0392b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+  header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  header h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.3px;}
+  header p{margin:2px 0 0;font-size:12.5px;color:#c9d6e8;}
+  .badge{background:var(--gold);color:#22314a;font-weight:700;font-size:11px;padding:4px 10px;border-radius:20px;}
+  nav{display:flex;gap:6px;background:#fff;padding:10px 32px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap;}
+  nav button{border:none;background:transparent;padding:9px 16px;border-radius:8px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s;}
+  nav button.active{background:var(--navy);color:#fff;}
+  nav button:hover:not(.active){background:#eef2f7;}
+  main{padding:26px 32px 60px;max-width:1180px;margin:0 auto;}
+  .view{display:none;} .view.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  .grid{display:grid;gap:18px;}
+  .grid.cols-4{grid-template-columns:repeat(4,1fr);}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-2{grid-template-columns:1fr 1fr;}
+  @media(max-width:900px){.grid.cols-4{grid-template-columns:repeat(2,1fr);}.grid.cols-3,.grid.cols-2{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 3px rgba(15,37,64,.05);}
+  .kpi .num{font-size:28px;font-weight:800;color:var(--navy);}
+  .kpi .lbl{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .kpi .icon{font-size:22px;}
+  h2.section{font-size:17px;color:var(--navy);margin:26px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--gold);display:inline-block;}
+  .card h3{margin:0 0 14px;font-size:15px;color:var(--navy);}
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th{background:#f1f4f9;color:var(--navy);text-align:left;padding:9px 10px;font-weight:700;border-bottom:2px solid var(--line);white-space:nowrap;}
+  td{padding:8px 10px;border-bottom:1px solid var(--line);}
+  tr:hover td{background:#fafcff;}
+  .rank1 td:first-child{color:var(--gold);font-weight:800;}
+  input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px;background:#fff;}
+  label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;}
+  .field{margin-bottom:12px;}
+  .btn{background:var(--navy);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;}
+  .btn:hover{background:var(--navy2);}
+  .btn.gold{background:var(--gold);color:#22314a;}
+  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy);}
+  .btn.danger{background:#fdecea;color:var(--warn);border:1px solid #f6cfc9;}
+  .row-actions button{padding:5px 9px;font-size:12px;border-radius:6px;margin-right:4px;}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;}
+  .pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+  .pill.benefit{background:#e6f4ea;color:var(--ok);}
+  .pill.cost{background:#fdecea;color:var(--warn);}
+  .bar-wrap{background:#eef1f6;border-radius:6px;overflow:hidden;height:10px;width:100%;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--navy));}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px;}
+  .note{background:#fff8e6;border:1px solid #f2d98a;color:#7a5c00;font-size:12.5px;padding:10px 14px;border-radius:8px;margin-bottom:16px;}
+  dialog{border:none;border-radius:14px;padding:0;width:520px;max-width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.25);}
+  dialog .dhead{background:var(--navy);color:#fff;padding:16px 22px;font-weight:700;border-radius:14px 14px 0 0;}
+  dialog .dbody{padding:20px 22px;max-height:70vh;overflow:auto;}
+  dialog .dfoot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;}
+  ::backdrop{background:rgba(15,37,64,.45);}
+  .muted{color:var(--muted);font-size:12.5px;}
+  .flow-pos{color:var(--ok);font-weight:700;} .flow-neg{color:var(--warn);font-weight:700;}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>🎓 SPK Penentuan Penerima Beasiswa</h1>
+    <p>Model Driven Hybrid — PROMETHEE terintegrasi KMKK (Kinerja Multi Kriteria Kuantitatif–Kualitatif)</p>
+  </div>
+  <div class="badge">Universitas Pakuan · Ilmu Komputer</div>
+</header>
+
+<nav>
+  <button class="active" data-view="dashboard">📊 Dashboard</button>
+  <button data-view="database">🗄️ Data Base</button>
+  <button data-view="modelbase">⚙️ Model Base</button>
+  <button data-view="hasil">🏆 Hasil / Ranking</button>
+  <button data-view="tentang">ℹ️ Tentang</button>
+</nav>
+
+<main>
+
+  <!-- DASHBOARD -->
+  <div class="view active" id="dashboard">
+    <div class="grid cols-4">
+      <div class="card kpi"><div class="icon">👥</div><div class="num" id="kpiTotal">0</div><div class="lbl">Total Calon Penerima</div></div>
+      <div class="card kpi"><div class="icon">🥇</div><div class="num" id="kpiBest">-</div><div class="lbl">Peringkat #1 (Net Flow)</div></div>
+      <div class="card kpi"><div class="icon">📈</div><div class="num" id="kpiAvgIPK">0</div><div class="lbl">Rata-rata IPK</div></div>
+      <div class="card kpi"><div class="icon">🧮</div><div class="num" id="kpiCriteria">5</div><div class="lbl">Kriteria Model KMKK</div></div>
+    </div>
+
+    <h2 class="section">Distribusi Skor KMKK Kandidat</h2>
+    <div class="card">
+      <div id="chartArea"></div>
+      <p class="muted">Skor KMKK = indeks gabungan kriteria kuantitatif (IPK, penghasilan, tanggungan) dan kualitatif (prestasi, keaktifan organisasi) yang telah dinormalisasi ke skala 0–1, sebagai input ke Model Base PROMETHEE.</p>
+    </div>
+
+    <h2 class="section">Ringkasan Top 5 Sementara</h2>
+    <div class="card">
+      <table id="topTable"><thead><tr><th>#</th><th>Nama</th><th>NIM</th><th>Skor KMKK</th><th>Status</th></tr></thead><tbody></tbody></table>
+      <p class="muted" style="margin-top:8px">Jalankan perhitungan di menu <b>Model Base</b> untuk hasil ranking resmi (Net Flow PROMETHEE).</p>
+    </div>
+  </div>
+
+  <!-- DATABASE -->
+  <div class="view" id="database">
+    <div class="note">📁 <b>Data Base</b> — menyimpan data calon penerima beasiswa beserta nilai kriteria kuantitatif dan kualitatif. Data tersimpan otomatis di penyimpanan lokal browser.</div>
+    <div class="toolbar">
+      <div>
+        <input id="searchBox" placeholder="🔎 Cari nama / NIM..." style="width:260px;display:inline-block">
+      </div>
+      <div>
+        <button class="btn ghost" onclick="loadSampleData()">Muat Data Contoh</button>
+        <button class="btn gold" onclick="openCandidateDialog()">+ Tambah Calon</button>
+      </div>
+    </div>
+    <div class="card">
+      <table id="dataTable">
+        <thead><tr>
+          <th>NIM</th><th>Nama</th><th>Prodi</th>
+          <th>IPK<br><span class="pill benefit">benefit</span></th>
+          <th>Penghasilan Ortu (Rp)<br><span class="pill cost">cost</span></th>
+          <th>Tanggungan<br><span class="pill benefit">benefit</span></th>
+          <th>Prestasi (1-5)<br><span class="pill benefit">benefit</span></th>
+          <th>Keaktifan Ormawa (1-5)<br><span class="pill benefit">benefit</span></th>
+          <th>Aksi</th>
+        </tr></thead>
+        <tbody id="dataBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODEL BASE -->
+  <div class="view" id="modelbase">
+    <div class="note">⚙️ <b>Model Base</b> — pengaturan bobot kriteria, tipe fungsi preferensi PROMETHEE, dan perhitungan indeks KMKK sebelum diproses menjadi ranking akhir.</div>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>1️⃣ Bobot Kriteria (Model KMKK)</h3>
+        <div id="weightForm"></div>
+        <p class="muted" id="weightSum"></p>
+      </div>
+      <div class="card">
+        <h3>2️⃣ Parameter PROMETHEE</h3>
+        <div class="field">
+          <label>Fungsi Preferensi</label>
+          <select id="prefFn">
+            <option value="usual">Usual Criterion (H(d)=1 jika d&gt;0)</option>
+            <option value="linear" selected>Linear (V-shape dengan threshold)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Threshold Preferensi (p) — untuk fungsi Linear</label>
+          <input type="number" id="pThreshold" value="0.25" step="0.05" min="0.01">
+        </div>
+        <div class="field">
+          <label>Metode PROMETHEE</label>
+          <select id="promMethod">
+            <option value="II" selected>PROMETHEE II (Complete Ranking / Net Flow)</option>
+            <option value="I">PROMETHEE I (Partial Ranking)</option>
+          </select>
+        </div>
+        <button class="btn" onclick="runModel()">▶ Jalankan Perhitungan Model</button>
+      </div>
+    </div>
+
+    <h2 class="section">Tahapan Perhitungan (Log Model)</h2>
+    <div class="card">
+      <div id="calcLog" class="muted">Belum ada perhitungan. Klik "Jalankan Perhitungan Model".</div>
+    </div>
+  </div>
+
+  <!-- HASIL -->
+  <div class="view" id="hasil">
+    <div class="note">🏆 Hasil akhir perankingan penerima beasiswa berdasarkan <b>Net Flow (φ)</b> PROMETHEE II yang dihitung dari indeks KMKK.</div>
+    <div class="card">
+      <div class="toolbar">
+        <h3 style="margin:0">Tabel Perankingan Akhir</h3>
+        <button class="btn ghost" onclick="exportCSV()">⬇ Export CSV</button>
+      </div>
+      <table id="resultTable">
+        <thead><tr><th>Peringkat</th><th>Nama</th><th>NIM</th><th>Skor KMKK</th><th>Leaving Flow (φ+)</th><th>Entering Flow (φ-)</th><th>Net Flow (φ)</th><th>Rekomendasi</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TENTANG -->
+  <div class="view" id="tentang">
+    <div class="card">
+      <h3>Tentang Aplikasi</h3>
+      <p><b>Judul:</b> Sistem Pendukung Keputusan Penentuan Penerima Beasiswa Menggunakan Metode PROMETHEE Berbasis Model Driven Terintegrasi KMKK</p>
+      <p><b>Arsitektur:</b> Aplikasi ini dibangun mengikuti tiga komponen utama SPK Model Driven:</p>
+      <ul>
+        <li><b>Data Base</b> — menyimpan data mahasiswa calon penerima beasiswa dan nilai kriteria.</li>
+        <li><b>Model Base</b> — mesin perhitungan indeks KMKK dan algoritma PROMETHEE (preference function, aggregated preference index, leaving/entering/net flow).</li>
+        <li><b>User Interface Base</b> — dashboard, formulir input, dan tabel hasil ranking yang interaktif.</li>
+      </ul>
+      <p><b>Disusun oleh:</b> Hariffa (065123164) &amp; Aji Dwi Saputra (065123193) — Program Studi Ilmu Komputer, FMIPA, Universitas Pakuan, 2026.</p>
+      <p><b>Mata Kuliah:</b> Sistem Penunjang Keputusan (KOM6307) — Dosen: Dr. Eneng Tita Tosida, STP, MSi., M.Kom.</p>
+    </div>
+  </div>
+
+</main>
+
+<footer>© 2026 SPK Beasiswa — Universitas Pakuan · Dibangun untuk EMS Genap 2025/2026</footer>
+
+<!-- DIALOG TAMBAH/EDIT -->
+<dialog id="candDialog">
+  <div class="dhead" id="dTitle">Tambah Calon Penerima</div>
+  <div class="dbody">
+    <input type="hidden" id="editIndex" value="-1">
+    <div class="field"><label>NIM</label><input id="fNim"></div>
+    <div class="field"><label>Nama</label><input id="fNama"></div>
+    <div class="field"><label>Program Studi</label><input id="fProdi" value="Ilmu Komputer"></div>
+    <div class="grid cols-2">
+      <div class="field"><label>IPK (0-4)</label><input type="number" id="fIpk" step="0.01" min="0" max="4"></div>
+      <div class="field"><label>Penghasilan Ortu (Rp/bulan)</label><input type="number" id="fPenghasilan" step="100000"></div>
+      <div class="field"><label>Jumlah Tanggungan</label><input type="number" id="fTanggungan" step="1" min="0"></div>
+      <div class="field"><label>Prestasi Akademik (1-5)</label><input type="number" id="fPrestasi" step="1" min="1" max="5"></div>
+    </div>
+    <div class="field"><label>Keaktifan Organisasi (1-5)</label><input type="number" id="fOrmawa" step="1" min="1" max="5"></div>
+  </div>
+  <div class="dfoot">
+    <button class="btn ghost" onclick="candDialog.close()">Batal</button>
+    <button class="btn gold" onclick="saveCandidate()">Simpan</button>
+  </div>
+</dialog>
+
+<script>
+/* =========================================================
+   DATA BASE LAYER
+   ========================================================= */
+const CRITERIA = [
+  {key:'ipk', label:'IPK', type:'benefit', min:0, max:4, weight:0.30},
+  {key:'penghasilan', label:'Penghasilan Ortu', type:'cost', min:0, max:10000000, weight:0.25},
+  {key:'tanggungan', label:'Jumlah Tanggungan', type:'benefit', min:0, max:6, weight:0.15},
+  {key:'prestasi', label:'Prestasi Akademik', type:'benefit', min:1, max:5, weight:0.15},
+  {key:'ormawa', label:'Keaktifan Organisasi', type:'benefit', min:1, max:5, weight:0.15},
+];
+
+function loadData(){
+  return JSON.parse(localStorage.getItem('spk_beasiswa_data')||'[]');
+}
+function saveData(data){
+  localStorage.setItem('spk_beasiswa_data', JSON.stringify(data));
+}
+
+function loadSampleData(){
+  const sample = [
+    {nim:'065123101',nama:'Ahmad Fauzan',prodi:'Ilmu Komputer',ipk:3.75,penghasilan:1200000,tanggungan:4,prestasi:5,ormawa:4},
+    {nim:'065123102',nama:'Siti Nurhaliza',prodi:'Ilmu Komputer',ipk:3.50,penghasilan:2500000,tanggungan:2,prestasi:4,ormawa:3},
+    {nim:'065123103',nama:'Budi Santoso',prodi:'Sistem Informasi',ipk:3.20,penghasilan:900000,tanggungan:5,prestasi:3,ormawa:5},
+    {nim:'065123104',nama:'Dewi Lestari',prodi:'Ilmu Komputer',ipk:3.90,penghasilan:4000000,tanggungan:1,prestasi:5,ormawa:2},
+    {nim:'065123105',nama:'Rizky Ramadhan',prodi:'Sistem Informasi',ipk:3.10,penghasilan:1800000,tanggungan:3,prestasi:3,ormawa:4},
+    {nim:'065123106',nama:'Aji Dwi Saputra',prodi:'Ilmu Komputer',ipk:3.65,penghasilan:1500000,tanggungan:3,prestasi:4,ormawa:5},
+    {nim:'065123107',nama:'Putri Ayu',prodi:'Ilmu Komputer',ipk:3.40,penghasilan:3200000,tanggungan:2,prestasi:3,ormawa:3},
+    {nim:'065123108',nama:'Hariffa',prodi:'Ilmu Komputer',ipk:3.80,penghasilan:1000000,tanggungan:4,prestasi:5,ormawa:5},
+  ];
+  saveData(sample);
+  renderAll();
+}
+
+/* =========================================================
+   MODEL BASE — KMKK (indeks kinerja kuantitatif-kualitatif)
+   ========================================================= */
+function normalize(value, crit){
+  // normalisasi 0..1 berbasis rentang benefit/cost
+  let v = (value - crit.min) / (crit.max - crit.min);
+  v = Math.max(0, Math.min(1, v));
+  if(crit.type === 'cost') v = 1 - v;
+  return v;
+}
+
+function computeKMKK(row){
+  // Model KMKK: agregasi terbobot dari kriteria kuantitatif (IPK, penghasilan, tanggungan)
+  // dan kriteria kualitatif (prestasi, keaktifan organisasi) yang sudah dinormalisasi.
+  let score = 0;
+  CRITERIA.forEach(c=>{
+    const norm = normalize(row[c.key], c);
+    score += norm * c.weight;
+  });
+  return score;
+}
+
+/* =========================================================
+   MODEL BASE — PROMETHEE
+   ========================================================= */
+function preferenceUsual(d){ return d > 0 ? 1 : 0; }
+function preferenceLinear(d, p){
+  if(d <= 0) return 0;
+  if(d >= p) return 1;
+  return d / p;
+}
+
+function runPromethee(data){
+  const n = data.length;
+  const fn = document.getElementById('prefFn').value;
+  const p = parseFloat(document.getElementById('pThreshold').value) || 0.25;
+
+  // Matriks nilai kriteria ternormalisasi per alternatif
+  const normMatrix = data.map(row => CRITERIA.map(c => normalize(row[c.key], c)));
+
+  // Aggregated preference index pi(a,b)
+  const piMatrix = Array.from({length:n},()=>Array(n).fill(0));
+  for(let a=0;a<n;a++){
+    for(let b=0;b<n;b++){
+      if(a===b) continue;
+      let sum = 0;
+      CRITERIA.forEach((c,ci)=>{
+        const d = normMatrix[a][ci] - normMatrix[b][ci]; // sudah dinormalisasi searah benefit
+        const h = fn==='usual' ? preferenceUsual(d) : preferenceLinear(d, p);
+        sum += c.weight * h;
+      });
+      piMatrix[a][b] = sum;
+    }
+  }
+
+  // Leaving flow (phi+), Entering flow (phi-)
+  const phiPlus = [], phiMinus = [];
+  for(let a=0;a<n;a++){
+    let sumOut=0, sumIn=0;
+    for(let b=0;b<n;b++){
+      if(a===b) continue;
+      sumOut += piMatrix[a][b];
+      sumIn  += piMatrix[b][a];
+    }
+    phiPlus.push(sumOut/(n-1));
+    phiMinus.push(sumIn/(n-1));
+  }
+  const phiNet = phiPlus.map((v,i)=>v - phiMinus[i]);
+
+  return {piMatrix, phiPlus, phiMinus, phiNet};
+}
+
+/* =========================================================
+   UI BASE — Rendering
+   ========================================================= */
+let candDialog;
+document.addEventListener('DOMContentLoaded', ()=>{
+  candDialog = document.getElementById('candDialog');
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+      document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.view).classList.add('active');
+      if(btn.dataset.view==='hasil') renderResultTableFromStorage();
+    });
+  });
+  document.getElementById('searchBox').addEventListener('input', renderDataTable);
+  buildWeightForm();
+  if(loadData().length===0){ loadSampleData(); } else { renderAll(); }
+});
+
+function buildWeightForm(){
+  const c = document.getElementById('weightForm');
+  c.innerHTML = CRITERIA.map((cr,i)=>`
+    <div class="field">
+      <label>${cr.label} <span class="pill ${cr.type}">${cr.type}</span></label>
+      <input type="number" step="0.01" min="0" max="1" value="${cr.weight}" onchange="updateWeight(${i}, this.value)">
+    </div>
+  `).join('');
+  updateWeightSum();
+}
+function updateWeight(i, val){
+  CRITERIA[i].weight = parseFloat(val)||0;
+  updateWeightSum();
+}
+function updateWeightSum(){
+  const s = CRITERIA.reduce((a,c)=>a+c.weight,0);
+  const el = document.getElementById('weightSum');
+  el.innerHTML = `Total bobot saat ini: <b>${s.toFixed(2)}</b> ${Math.abs(s-1)<0.01 ? '✅ (valid, jumlah = 1.00)' : '⚠️ (sebaiknya jumlah = 1.00)'}`;
+}
+
+function renderAll(){
+  renderDashboard();
+  renderDataTable();
+}
+
+function renderDashboard(){
+  const data = loadData();
+  document.getElementById('kpiTotal').textContent = data.length;
+  document.getElementById('kpiAvgIPK').textContent = data.length ? (data.reduce((a,r)=>a+r.ipk,0)/data.length).toFixed(2) : '0';
+  const scored = data.map(r=>({...r, kmkk: computeKMKK(r)})).sort((a,b)=>b.kmkk-a.kmkk);
+  document.getElementById('kpiBest').textContent = scored[0] ? scored[0].nama : '-';
+
+  const chart = document.getElementById('chartArea');
+  chart.innerHTML = scored.map(r=>`
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px">
+      <div style="width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r.nama}</div>
+      <div class="bar-wrap" style="flex:1"><div class="bar-fill" style="width:${(r.kmkk*100).toFixed(1)}%"></div></div>
+      <div style="width:48px;text-align:right;font-weight:700">${r.kmkk.toFixed(3)}</div>
+    </div>
+  `).join('');
+
+  const top5 = scored.slice(0,5);
+  document.querySelector('#topTable tbody').innerHTML = top5.map((r,i)=>`
+    <tr class="${i===0?'rank1':''}"><td>${i+1}</td><td>${r.nama}</td><td>${r.nim}</td><td>${r.kmkk.toFixed(3)}</td>
+    <td>${i<3?'<span class="pill benefit">Kandidat Kuat</span>':'<span class="muted">Menunggu</span>'}</td></tr>
+  `).join('');
+}
+
+function renderDataTable(){
+  const q = (document.getElementById('searchBox').value||'').toLowerCase();
+  const data = loadData();
+  const body = document.getElementById('dataBody');
+  body.innerHTML = data
+    .filter(r => r.nama.toLowerCase().includes(q) || r.nim.toLowerCase().includes(q))
+    .map((r) => {
+      const realIdx = data.indexOf(r);
+      return `<tr>
+      <td>${r.nim}</td><td>${r.nama}</td><td>${r.prodi}</td>
+      <td>${r.ipk.toFixed(2)}</td><td>Rp ${Number(r.penghasilan).toLocaleString('id-ID')}</td>
+      <td>${r.tanggungan}</td><td>${r.prestasi}</td><td>${r.ormawa}</td>
+      <td class="row-actions">
+        <button class="btn ghost" onclick="openCandidateDialog(${realIdx})">Edit</button>
+        <button class="btn danger" onclick="deleteCandidate(${realIdx})">Hapus</button>
+      </td></tr>`;
+    }).join('');
+}
+
+function openCandidateDialog(idx=-1){
+  document.getElementById('editIndex').value = idx;
+  if(idx>=0){
+    const r = loadData()[idx];
+    document.getElementById('dTitle').textContent = 'Edit Calon Penerima';
+    fNim.value=r.nim; fNama.value=r.nama; fProdi.value=r.prodi;
+    fIpk.value=r.ipk; fPenghasilan.value=r.penghasilan; fTanggungan.value=r.tanggungan;
+    fPrestasi.value=r.prestasi; fOrmawa.value=r.ormawa;
+  } else {
+    document.getElementById('dTitle').textContent = 'Tambah Calon Penerima';
+    ['fNim','fNama'].forEach(id=>document.getElementById(id).value='');
+    fProdi.value='Ilmu Komputer'; fIpk.value=3.0; fPenghasilan.value=1000000;
+    fTanggungan.value=1; fPrestasi.value=3; fOrmawa.value=3;
+  }
+  candDialog.showModal();
+}
+
+function saveCandidate(){
+  const idx = parseInt(document.getElementById('editIndex').value);
+  const row = {
+    nim:fNim.value.trim(), nama:fNama.value.trim(), prodi:fProdi.value.trim(),
+    ipk:parseFloat(fIpk.value)||0, penghasilan:parseFloat(fPenghasilan.value)||0,
+    tanggungan:parseInt(fTanggungan.value)||0, prestasi:parseInt(fPrestasi.value)||0,
+    ormawa:parseInt(fOrmawa.value)||0
+  };
+  if(!row.nim || !row.nama){ alert('NIM dan Nama wajib diisi.'); return; }
+  const data = loadData();
+  if(idx>=0){ data[idx]=row; } else { data.push(row); }
+  saveData(data);
+  candDialog.close();
+  renderAll();
+}
+function deleteCandidate(idx){
+  if(!confirm('Hapus data calon ini?')) return;
+  const data = loadData();
+  data.splice(idx,1);
+  saveData(data);
+  renderAll();
+}
+
+/* Model Base run + log */
+let lastResult = null;
+function runModel(){
+  const data = loadData();
+  if(data.length < 2){ alert('Minimal 2 data calon diperlukan untuk perbandingan PROMETHEE.'); return; }
+  const scored = data.map(r=>({...r, kmkk: computeKMKK(r)}));
+  const promethee = runPromethee(data);
+
+  const combined = scored.map((r,i)=>({
+    ...r,
+    phiPlus: promethee.phiPlus[i],
+    phiMinus: promethee.phiMinus[i],
+    phiNet: promethee.phiNet[i]
+  })).sort((a,b)=>b.phiNet - a.phiNet);
+
+  lastResult = combined;
+  localStorage.setItem('spk_beasiswa_result', JSON.stringify(combined));
+
+  document.getElementById('calcLog').innerHTML = `
+    <p>✅ Perhitungan selesai untuk <b>${data.length}</b> calon dengan <b>${CRITERIA.length}</b> kriteria.</p>
+    <p><b>Langkah 1 — Normalisasi &amp; Indeks KMKK:</b> setiap kriteria dinormalisasi ke skala 0–1 (kriteria cost dibalik), lalu dikalikan bobot dan dijumlahkan menjadi skor KMKK per kandidat.</p>
+    <p><b>Langkah 2 — Preference Function (${document.getElementById('prefFn').value}):</b> menghitung deviasi antar pasangan alternatif pada tiap kriteria untuk membentuk aggregated preference index π(a,b).</p>
+    <p><b>Langkah 3 — Leaving/Entering/Net Flow:</b> φ+ (seberapa dominan suatu alternatif), φ- (seberapa didominasi), dan φ = φ+ − φ- sebagai skor akhir ranking (PROMETHEE II).</p>
+    <p>Lihat hasil lengkap pada menu <b>Hasil / Ranking</b>.</p>
+  `;
+  renderResultTable(combined);
+  alert('Perhitungan Model Base selesai. Buka menu "Hasil / Ranking" untuk melihat peringkat akhir.');
+}
+
+function renderResultTable(combined){
+  const tbody = document.querySelector('#resultTable tbody');
+  tbody.innerHTML = combined.map((r,i)=>`
+    <tr class="${i===0?'rank1':''}">
+      <td>${i+1}</td><td>${r.nama}</td><td>${r.nim}</td><td>${r.kmkk.toFixed(3)}</td>
+      <td class="flow-pos">${r.phiPlus.toFixed(3)}</td>
+      <td class="flow-neg">${r.phiMinus.toFixed(3)}</td>
+      <td><b>${r.phiNet.toFixed(3)}</b></td>
+      <td>${i<3 ? '<span class="pill benefit">Direkomendasikan</span>' : '<span class="muted">Cadangan</span>'}</td>
+    </tr>
+  `).join('');
+}
+function renderResultTableFromStorage(){
+  const raw = localStorage.getItem('spk_beasiswa_result');
+  if(raw){ renderResultTable(JSON.parse(raw)); }
+}
+
+function exportCSV(){
+  const raw = localStorage.getItem('spk_beasiswa_result');
+  if(!raw){ alert('Jalankan perhitungan model terlebih dahulu di menu Model Base.'); return; }
+  const data = JSON.parse(raw);
+  let csv = 'Peringkat,Nama,NIM,Skor KMKK,Leaving Flow,Entering Flow,Net Flow\n';
+  data.forEach((r,i)=>{ csv += `${i+1},${r.nama},${r.nim},${r.kmkk.toFixed(3)},${r.phiPlus.toFixed(3)},${r.phiMinus.toFixed(3)},${r.phiNet.toFixed(3)}\n`; });
+  const blob = new Blob([csv],{type:'text/csv'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'hasil_ranking_beasiswa.csv';
+  link.click();
+}
+</script>
+</body>
+</html>
